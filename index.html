@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Product Management</title>
+<link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@400;600;700&family=Fraunces:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <h1>គ្រប់គ្រងផលិតផល</h1>
+    <p>Product Management — Create, Read, Update, Delete</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="stats" aria-label="Summary">
+    <div class="stat"><b id="statCount">0</b><span>ផលិតផលសរុប (Products)</span></div>
+    <div class="stat"><b id="statQty">0</b><span>ចំនួនក្នុងស្តុក (Total stock)</span></div>
+    <div class="stat"><b id="statValue">$0</b><span>តម្លៃស្តុកសរុប (Stock value)</span></div>
+    <div class="stat"><b id="statLow">0</b><span>ជិតអស់ស្តុក (Low stock)</span></div>
+  </section>
+
+  <div class="layout">
+    <!-- ADD / UPDATE FORM -->
+    <section class="panel">
+      <h2 id="formTitle">បន្ថែមផលិតផលថ្មី (Add)</h2>
+      <form id="productForm" novalidate>
+        <input type="hidden" id="editId">
+        <label for="name">ឈ្មោះផលិតផល (Name)</label>
+        <input id="name" type="text" placeholder="ឧ. ទឹកដោះគោ" required>
+
+        <label for="category">ប្រភេទ (Category)</label>
+        <select id="category">
+          <option>Food</option>
+          <option>Drink</option>
+          <option>Electronics</option>
+          <option>Clothing</option>
+          <option>Other</option>
+        </select>
+
+        <div class="row">
+          <div>
+            <label for="price">តម្លៃ $ (Price)</label>
+            <input id="price" type="number" min="0" step="0.01" placeholder="0.00">
+          </div>
+          <div>
+            <label for="qty">ចំនួន (Qty)</label>
+            <input id="qty" type="number" min="0" step="1" placeholder="0">
+          </div>
+        </div>
+
+        <div class="actions">
+          <button type="submit" class="btn-main" id="saveBtn">Add product</button>
+          <button type="button" class="btn-ghost" id="cancelBtn" hidden>Cancel</button>
+        </div>
+        <div class="msg" id="msg" role="status"></div>
+      </form>
+    </section>
+
+    <!-- TABLE -->
+    <section class="panel">
+      <h2>បញ្ជីផលិតផល (Product list)</h2>
+      <div class="toolbar">
+        <input id="search" type="search" placeholder="ស្វែងរកតាមឈ្មោះ… (Search)">
+        <select id="filter">
+          <option value="">All categories</option>
+          <option>Food</option>
+          <option>Drink</option>
+          <option>Electronics</option>
+          <option>Clothing</option>
+          <option>Other</option>
+        </select>
+      </div>
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th><th>ឈ្មោះ Name</th><th>ប្រភេទ Category</th>
+              <th>តម្លៃ Price</th><th>ចំនួន Qty</th><th>សកម្មភាព Actions</th>
+            </tr>
+          </thead>
+          <tbody id="tableBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
